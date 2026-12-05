@@ -1,0 +1,26 @@
+{
+  "name": "learning-playwright-typescript",
+  "version": "1.0.0",
+  "description": "Learning playwright with typescript",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coxngan/learning-playwright-typescript.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/coxngan/learning-playwright-typescript/issues"
+  },
+  "homepage": "https://github.com/coxngan/learning-playwright-typescript#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}
