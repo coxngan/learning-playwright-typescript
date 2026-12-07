@@ -3,6 +3,9 @@ Learning playwright with typescript
 
 ## Application Under Test (AUT): Plane Community Edition
 
+<details>
+<summary>Click to expand</summary>
+
 ### Overview
 
 The target application for this automation project is **Plane Community Edition**, an open-source project management platform.
@@ -247,3 +250,78 @@ PLANE_USERNAME=
 PLANE_PASSWORD=
 ```
 
+</details>
+
+
+## Mobile Automation Setup
+
+To access the locally hosted Plane CE instance from an Android device, use **ADB Reverse Port Forwarding**.
+
+This allows Android to access the laptop's local Plane server without using its LAN IP address.
+
+<details>
+<summary>Click to expand</summary>
+
+### Prerequisites
+
+- Android device with Developer Options enabled.
+- ADB installed on the laptop.
+- Plane CE running on port `8083`.
+
+### Option A: USB Connection (Recommended)
+
+1. Enable **USB Debugging** on Android.
+2. Connect the device to your laptop.
+3. Verify the connection:
+
+   ```bash
+   adb devices
+   ```
+
+4. Forward the Plane port:
+
+   ```bash
+   adb reverse tcp:8083 tcp:8083
+   ```
+
+5. Open Chrome on Android:
+
+   ```text
+   http://127.0.0.1:8083
+   ```
+
+### Option B: Wireless Connection
+
+1. Enable **Wireless Debugging** on Android.
+2. Select **Pair device with pairing code**.
+3. Pair the device:
+
+   ```bash
+   adb pair IP_ADDRESS:PAIRING_PORT
+   ```
+
+4. Connect to the device using the connection port:
+
+   ```bash
+   adb connect IP_ADDRESS:CONNECTION_PORT
+   ```
+
+5. Forward the Plane port:
+
+   ```bash
+   adb reverse tcp:8083 tcp:8083
+   ```
+
+6. Open Chrome on Android:
+
+   ```text
+   http://127.0.0.1:8083
+   ```
+
+### Notes
+
+- USB connection is recommended for stability.
+- Wireless ADB requires both devices to be on the same Wi-Fi network.
+- If the ADB connection is interrupted, reconnect and run `adb reverse` again.
+- Ensure Plane does not redirect Android to `localhost:8083` or another inaccessible address.
+</details>

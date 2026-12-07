@@ -11,9 +11,6 @@ test.beforeEach(async ({page}) => {
 })
 
 test('Landing to demo page', async ({page}) => {    
-    // const dashboard: DashboardPage = 
-    // console.log(ENV)
-    // await new LoginPage(page).loginAs('automation@test.test','Automation123!');
     await expect(page.getByRole('button', { name: 'Open workspace switcher' })).toBeVisible({
         timeout : 15000
     });
